@@ -92,6 +92,7 @@ public Q_SLOTS:
     void swapUnits();
     void refreshRates();
     void setHex(const QString &hex);
+    void copyHex() const;
     void setRgb(int red, int green, int blue);
     void setRed(int red);
     void setGreen(int green);

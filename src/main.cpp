@@ -4,11 +4,19 @@
 #include <QQmlContext>
 #include <QDir>
 #include <QIcon>
+#include <QWindow>
 #include "engine/calc_engine.h"
 #include "engine/misc_engine.h"
+#include "single_instance.h"
 #include "theme/theme_manager.h"
 
 int main(int argc, char *argv[]) {
+    // A second launch only focuses the running window; checked before any GUI setup
+    calc::SingleInstance instance;
+    if (!instance.acquire()) {
+        return 0;
+    }
+
     // Enable Wayland fractional scaling & high DPI
     QGuiApplication::setHighDpiScaleFactorRoundingPolicy(
         Qt::HighDpiScaleFactorRoundingPolicy::PassThrough
@@ -24,7 +32,7 @@ int main(int argc, char *argv[]) {
     // Set official application window icon
     QIcon appIcon = QIcon::fromTheme("hisaab");
     if (appIcon.isNull()) {
-        appIcon = QIcon(QStringLiteral(":/Hisaab/assets/hisaab.png"));
+        appIcon = QIcon(QStringLiteral(":/Hisaab/assets/hisaab-small.png"));
     }
     if (appIcon.isNull() && QFile::exists(QDir::currentPath() + "/assets/hisaab.png")) {
         appIcon = QIcon(QDir::currentPath() + "/assets/hisaab.png");
@@ -52,6 +60,18 @@ int main(int argc, char *argv[]) {
     }, Qt::QueuedConnection);
 
     engine.load(url);
+
+    QObject::connect(&instance, &calc::SingleInstance::activationRequested, &app, [&engine]() {
+        if (engine.rootObjects().isEmpty()) {
+            return;
+        }
+        if (auto *window = qobject_cast<QWindow *>(engine.rootObjects().constFirst())) {
+            window->show();
+            window->raise();
+            window->requestActivate();
+        }
+    });
+    instance.listen();
 
     return app.exec();
 }

@@ -39,14 +39,15 @@ A powerful, memory-safe, hardware-accelerated **Spatial Calculator** with tactil
   * Smooth slide-in history drawer with copy and expression restore.
   * `ESC` hotkey dismisses history drawer if open, or quits the application.
 
-### 4. Miscellaneous Converters & Color Tools
+### 4. Converters & Color Tools
 * **Currency Converter:** Live FX rates from open.er-api.com (USD base) with offline fallback and cache; 16 major currencies (USD, EUR, GBP, INR, PKR, BDT, LKR, NPR, AED, SAR, JPY, CNY, AUD, CAD, CHF, SGD) with human-readable labels.
 * **Mass Converter:** Kilogram, Gram, Milligram, Tonne, Pound, Ounce, Stone.
 * **Length Converter:** Meter, Kilometer, Centimeter, Millimeter, Mile, Yard, Foot, Inch, Nautical mile.
 * **Data Converter:** Byte, Bit, KB/MB/GB/TB (decimal) and KiB/MiB/GiB/TiB (binary).
 * **Speed Converter:** m/s, km/h, mph, knots, ft/s.
-* **Color Picker:** HSV square and hue slider, live preview shapes (square, circle, triangle), HEX input, and 10 preset colors.
-* **Quick Access:** Third tab in the mode bar labeled **Misc**; history drawer auto-closes and calculator keyboard shortcuts are disabled in this mode.
+* **Color Picker:** HSV square and hue slider, live preview shapes (square, circle, triangle), live two-way HEX input, one-click **COPY**, and 10 preset colors.
+* **Single Instance:** Launching Hisaab again (e.g. pressing the keybind twice) focuses the open window instead of starting another.
+* **Quick Access:** Third tab in the mode bar labeled **Tools**; history drawer auto-closes and calculator keyboard shortcuts are disabled in this mode.
 
 ---
 

@@ -2,7 +2,9 @@
 #include "misc_engine.h"
 #include "math_parser.h"
 
+#include <QClipboard>
 #include <QDateTime>
+#include <QGuiApplication>
 #include <QJsonDocument>
 #include <QJsonObject>
 #include <QNetworkAccessManager>
@@ -402,6 +404,10 @@ void MiscEngine::setHex(const QString &hex) {
     if (parsed.isValid()) {
         setColor(parsed);
     }
+}
+
+void MiscEngine::copyHex() const {
+    QGuiApplication::clipboard()->setText(hex());
 }
 
 void MiscEngine::setRgb(int red, int green, int blue) {
