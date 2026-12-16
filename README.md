@@ -5,7 +5,7 @@
   <img src="assets/hisaab.png" alt="Hisaab Logo" width="128" height="128" style="border-radius: 24px;" />
 </p>
 
-A powerful, memory-safe, hardware-accelerated **Spatial Calculator** with tactile frosted glass buttons, built in modern **C++20** and **Qt6 (Quick / QML)**, engineered for Wayland compositors (**Niri** and **Hyprland**), featuring 70ms hover zoom, and real-time color syncing with **Noctalia's dynamic templating engine**.
+A powerful, memory-safe, lightweight **Spatial Calculator** with tactile frosted glass buttons, built in modern **C++20** and **Qt6 (Quick / QML)**, engineered for Wayland compositors (**Niri** and **Hyprland**), featuring 70ms hover zoom, and real-time color syncing with **Noctalia's dynamic templating engine**.
 
 ---
 
